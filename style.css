@@ -71,7 +71,7 @@ h2+p,p+p,.location p{margin-top:18px}
 .lodging-detail{display:flex;gap:16px;margin-top:22px}
 .lodging-detail img{height:110px;width:140px;border-radius:9px;margin-bottom:7px}
 .lodging-detail span,figcaption{font-size:.89rem}
-.band,#entorno{background:#e9eee5}
+.band{background:#e9eee5}
 .services{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 4%}
 .services article{padding:22px 0;border-top:1px solid #becabe}
 .line-icon{width:32px;float:left;margin-right:18px}
@@ -160,10 +160,18 @@ h1{font-size:clamp(1.95rem,9.35vw,3.6rem);margin:0}
 .feature>div{justify-self:start}
 .services{gap:0;margin-top:26px}
 .services article{padding:18px 0}
-.trio article{gap:15px}
-.trio img{width:28%;height:125px}
-.trio article:first-child img{height:80vw}
-.outdoors{display:grid;gap:30px}
+#entorno .head{margin-bottom:26px}
+.trio article{gap:15px;align-items:flex-start;padding-block:24px}
+.trio article:first-child{margin-bottom:26px}
+.trio article:first-child img{height:clamp(225px,72vw,380px);object-position:50% 18%;margin-bottom:19px}
+.trio article:not(:first-child){display:grid;grid-template-columns:28% minmax(0,1fr)}
+.trio img{width:100%;height:clamp(110px,32vw,155px)}
+.trio h3{font-size:clamp(1.35rem,5.8vw,1.5rem);line-height:1.1}
+.trio article:first-child h3{font-size:1.65rem}
+.trio .tag{line-height:1.45;text-wrap:balance}
+.outdoors{display:grid;gap:24px;margin-top:4px;padding-top:28px}
+.outdoors p{margin-top:5px}
+.outdoors .line-icon{margin-right:14px}
 .gallery{grid-template-columns:1fr 1fr;gap:18px 12px}
 .gallery figure:nth-child(3),.gallery figure:nth-child(6){grid-column:auto}
 .gallery img{height:48vw}
