@@ -221,14 +221,33 @@ header,.row,.button,.plans svg{transition:.3s ease}
 @media(max-width:370px){.controls{gap:6px}}
 
 .reviews{background:#e9eee5}
-.guestbook{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;column-gap:6%}
-.review-reader{border-left:1px solid #b5c5b7;padding-left:10%;min-width:0}
-.rating{color:#856023;letter-spacing:.13em;font-size:1.17rem}
-#guest-quotes figure{margin-bottom:1.5rem}
-#guest-quotes blockquote{font:italic clamp(1.7rem,2.45vw,2.65rem)/1.17 var(--serif);letter-spacing:-.02em;margin:1.1rem 0;max-width:32ch;text-wrap:balance}
-#guest-quotes figcaption{display:flex;align-items:baseline;gap:.25rem 1.25rem;flex-wrap:wrap}
-#guest-quotes strong{font-size:1rem}
-#guest-quotes a{text-decoration:underline;text-underline-offset:4px}
+.guestbook{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;column-gap:6%}
+.guestbook small{display:block;font-size:.86rem;line-height:1.45;color:#515f58}
+.maps-brand,.maps-score,.guestbook figcaption,.review-bottom{display:flex;align-items:center}
+.maps-brand{width:fit-content;gap:6px;margin:0 0 22px -5px}
+.maps-pin{width:34px;height:34px}
+.maps-logo{width:114px;height:auto}
+.maps-score{gap:12px;flex-wrap:wrap;margin:22px 0 7px;line-height:1.2}
+.maps-score strong{font-size:1.8rem;font-weight:500;letter-spacing:-.05em}
+.g-stars,.g-stars span{display:flex;width:5em;height:1em}
+.g-stars{font-size:1.3rem;position:relative;color:#d0d4d6}
+.g-stars span{position:absolute;left:0;top:0;color:#f9ab00;width:var(--score);overflow:hidden}
+.g-stars svg{flex:0 0 1em;width:1em;height:1em}
+.maps-score .g-stars{font-size:1.42rem;color:#b7c3b9}
+.guestbook .arrow{margin-top:15px}
+.guestbook a svg{vertical-align:-2px;margin-left:4px}
+.review-reader{min-width:0}
+#guest-quotes{display:grid;gap:16px}
+#guest-quotes figure{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid #dce0da;color:#202124;padding:clamp(24px,3vw,44px);border-radius:20px}
+#guest-quotes figcaption{width:100%;gap:13px;line-height:1.35;margin-bottom:22px}
+#guest-quotes strong{font-size:1.07rem;font-weight:600}
+#guest-quotes small{color:#5f6368;margin-top:3px}
+#guest-quotes .avatar{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-size:1.4rem;color:white}
+#guest-quotes img{margin-left:auto}
+#guest-quotes blockquote{font:400 clamp(1.125rem,1.5vw,1.4rem)/1.48 DM,sans-serif;letter-spacing:-.015em;margin:12px 0 20px}
+#guest-quotes a{margin-top:auto;font-size:.98rem;padding:8px 0;color:#0b57d0;font-weight:600}
+#guest-quotes a:hover{text-decoration:underline;text-underline-offset:4px}
+.review-bottom{margin-top:16px;gap:12px;justify-content:space-between}
 .review-nav:not([hidden]){display:flex;align-items:center;gap:1rem}
 .review-nav span{font-size:.9rem;font-variant-numeric:tabular-nums}
 .review-nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #829b8b}
@@ -236,10 +255,25 @@ header,.row,.button,.plans svg{transition:.3s ease}
 .review-nav button:before{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(135deg);margin-left:4px}
 .review-nav button:last-child:before{transform:rotate(-45deg);margin-left:-4px}
 .reviews+.prep{border:0}
+
 @media(max-width:740px){
-  .guestbook{grid-template-columns:1fr;gap:30px}
-  .review-reader{padding:26px 0 0;border-left:0;border-top:1px solid #b5c5b7}
-  .guestbook .arrow{margin-top:12px}
+  .guestbook{grid-template-columns:1fr;gap:26px;padding-block:48px}
+  .guestbook .arrow{margin-top:8px}
+  .maps-brand{margin-bottom:16px}
+  .maps-score{margin-top:16px}
+  .review-nav:not([hidden]){gap:9px;flex:none}
+  .review-bottom small{font-size:.8rem}
+  #guest-quotes figure{padding:22px 20px 16px;border-radius:16px}
+  #guest-quotes figcaption{gap:10px;margin-bottom:18px}
+  #guest-quotes .avatar{width:40px;height:40px}
+  #guest-quotes small{font-size:.79rem}
+  #guest-quotes a{font-size:.92rem}
+}
+@media(max-width:365px){
+  #guest-quotes figure{padding-inline:14px}
+  #guest-quotes .maps-pin{width:24px;height:24px}
+  .maps-score{gap:8px}
+  .maps-score .g-stars{font-size:1.2rem}
 }
 @media(prefers-reduced-motion:no-preference){
   #guest-quotes figure:not(.quote-hidden){animation:review-in .35s ease}
