@@ -84,7 +84,7 @@ if ('IntersectionObserver' in window) {
     '.story > *', '.feature > *', '.band .eyebrow', '.band h2',
     '.services article', '#entorno > .eyebrow', '.head', '.trio article',
     '.outdoors article', '#galeria > .eyebrow', '.gallery figure',
-    '.prep > *', '.location-inner > *'
+    '.guestbook > *', '.prep > *', '.location-inner > *'
   ];
   const observer = new IntersectionObserver(entries => {
     const visible = entries.filter(e => e.isIntersecting);
@@ -98,4 +98,22 @@ if ('IntersectionObserver' in window) {
     });
   }, {rootMargin:'0px 0px -32px 0px', threshold:0.03});
   all(targets.join(',')).forEach(el => observer.observe(el));
+}
+
+const guestQuotes = all('#guest-quotes figure');
+const reviewNav = $('.review-nav');
+if (reviewNav && guestQuotes.length > 1) {
+  let current = 0;
+  const counter = reviewNav.querySelector('span');
+  function showReview(index) {
+    current = (index + guestQuotes.length) % guestQuotes.length;
+    guestQuotes.forEach((quote, i) => quote.classList.toggle("quote-hidden", i !== current));
+    counter.textContent = (current + 1) + ' de ' + guestQuotes.length;
+  }
+  reviewNav.querySelectorAll('button').forEach((button, i) => {
+    button.addEventListener('click', () => showReview(current + (i ? 1 : -1)));
+  });
+  $('#guest-quotes').classList.add('interactive');
+  showReview(0);
+  reviewNav.hidden = false;
 }
